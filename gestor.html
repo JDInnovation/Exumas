@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+  <title>Gestor</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0b1020">
+  <link rel="stylesheet" href="assets/styles.css" />
+  <script defer src="js/app.js"></script>
+</head>
+<body data-page="gestor">
+  <div class="container">
+    <header class="app">
+      <h1>Plataforma Interna — Gestor</h1>
+      <div class="right">
+        <a class="btn-secondary" href="admin.html">Admin</a>
+        <a class="btn-secondary" href="gestor.html">Gestor</a>
+        <a class="btn-secondary" href="dashboard.html">Cliente</a>
+        <a class="btn-secondary" href="warehouse.html">Armazém</a>
+        <a class="btn-secondary" href="faturacao.html">Faturação</a>
+        <a class="btn-secondary" href="compras.html">Compras</a>
+        <a class="btn-secondary" href="rotas.html">Rotas</a>
+        <a class="btn-secondary" href="motorista.html">Motorista</a>
+        <span class="muted">Utilizador: <strong id="currentUser"></strong></span>
+        <button id="btnLogout" class="btn-danger">Sair</button>
+      </div>
+    </header>
+    
+<div class="tabs">
+  <button class="btn-secondary" data-tab="pipeline">Pipeline</button>
+  <button class="btn-secondary" data-tab="clientes">Clientes</button>
+  <button class="btn-secondary" data-tab="nova">Nova Encomenda</button>
+</div>
+
+<section data-section="pipeline" style="display:none">
+  <div class="card">
+    <div class="toolbar">
+      <div class="kpi">
+        <span class="chip" id="kpiTotal"></span>
+        <span class="chip" id="kpiPrep"></span>
+        <span class="chip" id="kpiExp"></span>
+      </div>
+      <div class="flex">
+        <input id="gstSearch" placeholder="Pesquisar..." />
+        <select id="gstStatusFilter">
+          <option value="todos">Todos</option>
+          <option value="em_espera">Em espera</option>
+          <option value="em_preparacao">Em preparação</option>
+          <option value="a_faturar">A faturar</option>
+          <option value="aguarda_reposicao">Aguarda reposição</option>
+          <option value="expedida">Expedida</option>
+          <option value="em_rota">Em rota</option>
+          <option value="entregue">Entregue</option>
+          <option value="parcial_entregue">Parcialmente entregue</option>
+          <option value="nao_entregue">Não entregue</option>
+        </select>
+      </div>
+    </div>
+    <table class="table">
+      <thead><tr><th>#</th><th>Cliente</th><th>Contrato</th><th>Local</th><th>Data</th><th>Estado</th><th></th></tr></thead>
+      <tbody id="gstPipelineTbody"></tbody>
+    </table>
+  </div>
+</section>
+
+<section data-section="clientes" style="display:none">
+  <div class="grid">
+    <div class="span-4">
+      <div class="card">
+        <div class="toolbar">
+          <h3>Clientes</h3>
+          <button id="btnNewClient" class="btn">Novo</button>
+        </div>
+        <input id="gstClientSearch" placeholder="Pesquisar cliente..." />
+        <div id="gstClientsList" class="stack"></div>
+      </div>
+    </div>
+    <div class="span-8">
+      <div class="card">
+        <h3>Ficha do Cliente</h3>
+        <form id="gstClientForm" class="grid">
+          <input type="hidden" id="cfId" />
+          <div class="field span-6"><label>Nome</label><input id="cfName" /></div>
+          <div class="field span-3"><label>Username</label><input id="cfUsername" /></div>
+          <div class="field span-3"><label>Password</label><input id="cfPassword" /></div>
+          <div class="field span-4"><label>NIF</label><input id="cfNif" /></div>
+          <div class="field span-4"><label>Email</label><input id="cfEmail" /></div>
+          <div class="field span-4"><label>Telefone</label><input id="cfTelefone" /></div>
+          <div class="span-12" style="display:flex;justify-content:flex-end"><button class="btn">Guardar</button></div>
+        </form>
+      </div>
+
+      <div class="grid">
+        <div class="span-12">
+          <div class="card">
+            <h3>Contratos do Cliente</h3>
+            <table class="table">
+              <thead><tr><th>Nome</th><th>Vigência</th><th>Compromisso</th><th>Cabimento</th></tr></thead>
+              <tbody id="gstContracts"></tbody>
+            </table>
+            <form id="gstContractForm" class="grid" style="margin-top:8px">
+              <div class="field span-4"><label>Nome</label><input id="gCNome" placeholder="Contrato X" /></div>
+              <div class="field span-2"><label>Início</label><input id="gCInicio" type="date" /></div>
+              <div class="field span-2"><label>Fim</label><input id="gCFim" type="date" /></div>
+              <div class="field span-2"><label>Compromisso</label><input id="gCComp" /></div>
+              <div class="field span-2"><label>Cabimento</label><input id="gCCab" /></div>
+              <div class="span-12"><label>Regime</label><input id="gCReg" /></div>
+              <div class="span-12" style="display:flex;justify-content:flex-end"><button class="btn">Adicionar Contrato</button></div>
+            </form>
+          </div>
+        </div>
+
+        <div class="span-12">
+          <div class="card">
+            <h3>Locais de Entrega</h3>
+            <table class="table">
+              <thead><tr><th>Nome</th><th>Morada</th></tr></thead>
+              <tbody id="gstLocations"></tbody>
+            </table>
+            <form id="gstLocForm" class="grid" style="margin-top:8px">
+              <div class="field span-5"><label>Contrato</label><select id="gLocContract"></select></div>
+              <div class="field span-4"><label>Nome</label><input id="gLocNome" placeholder="Cantina X" /></div>
+              <div class="field span-3"><label>Morada</label><input id="gLocMorada" placeholder="Rua Y" /></div>
+              <div class="span-12" style="display:flex;justify-content:flex-end"><button class="btn">Adicionar Local</button></div>
+            </form>
+          </div>
+        </div>
+
+        <div class="span-12">
+          <div class="card">
+            <h3>Importar Produtos (CSV)</h3>
+            <form id="gstImportForm" class="grid">
+              <div class="field span-6"><label>Contrato</label><select id="gstSelContractForImport"></select></div>
+              <div class="field span-4"><label>CSV (produto,preco,unidade)</label><input type="file" id="gstCsv" accept=".csv" /></div>
+              <div class="span-2" style="display:flex;align-items:flex-end;justify-content:flex-end"><button class="btn">Importar</button></div>
+            </form>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-section="nova" style="display:none">
+  <div class="card">
+    <form id="goForm" class="grid">
+      <div class="field span-3"><label>Cliente</label><select id="goClient"></select></div>
+      <div class="field span-3"><label>Contrato</label><select id="goContrato"></select></div>
+      <div class="field span-3"><label>Local</label><select id="goLocal"></select></div>
+      <div class="field span-3"><label>Data</label><input id="goDate" type="date" /></div>
+      <div class="span-12"><small id="goNoClient" class="muted">Selecione o cliente para carregar contratos, locais e produtos.</small></div>
+
+      <div class="field span-6"><label>Produto</label><select id="goProd"></select></div>
+      <div class="field span-2"><label>Qtd</label><input id="goQty" type="number" min="0" step="0.01" /></div>
+      <div class="span-4" style="display:flex;align-items:flex-end;justify-content:flex-end"><button id="goAdd" class="btn">Adicionar item</button></div>
+
+      <div class="span-12">
+        <table class="table">
+          <thead><tr><th>Item</th><th>Unid.</th><th>Preço</th><th>Qtd</th><th></th></tr></thead>
+          <tbody id="goItemsTbody"></tbody>
+        </table>
+        <div class="flex" style="justify-content:flex-end;margin-top:6px">Total: <strong style="margin-left:6px" id="goSum">0.00€</strong></div>
+      </div>
+
+      <div class="span-12 sticky-actions"><button class="btn btn-big">Criar Encomenda</button></div>
+    </form>
+  </div>
+</section>
+
+    <footer class="small">v1.2 — PWA (offline) • localStorage</footer>
+  </div>
+  <div id="toast" class="toast"></div>
+</body>
+</html>

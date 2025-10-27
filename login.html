@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+  <title>Login</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0b1020">
+  <link rel="stylesheet" href="assets/styles.css" />
+  <script defer src="js/app.js"></script>
+</head>
+<body data-page="login">
+  <div class="container">
+    <div class="card">
+      <h2>Entrar</h2>
+      <form id="loginForm" class="grid">
+        <div class="field span-6"><label>Utilizador</label><input id="lgUser" autocomplete="username" /></div>
+        <div class="field span-6"><label>Palavra-passe</label><input id="lgPass" type="password" autocomplete="current-password" /></div>
+        <div class="span-12" style="display:flex;justify-content:flex-end"><button class="btn btn-big">Entrar</button></div>
+      </form>
+      <div class="toolbar">
+        <div class="muted">Demos rápidas</div>
+        <div class="flex">
+          <button class="btn-secondary" data-demo="admin">Admin</button>
+          <button class="btn-secondary" data-demo="gestor">Gestor</button>
+          <button class="btn-secondary" data-demo="cliente">Cliente</button>
+          <button class="btn-secondary" data-demo="armazem">Armazém</button>
+          <button class="btn-secondary" data-demo="faturacao">Faturação</button>
+          <button class="btn-secondary" data-demo="compras">Compras</button>
+          <button class="btn-secondary" data-demo="rotas">Rotas</button>
+          <button class="btn-secondary" data-demo="motorista">Motorista</button>
+        </div>
+      </div>
+      <div class="center" style="margin-top:8px">
+        <button class="btn-ghost" data-reset-demo>Reiniciar demo (limpar dados locais)</button>
+      </div>
+      <small class="muted">Estas opções preenchem automaticamente o utilizador/passe de demonstração.</small>
+    </div>
+  </div>
+  <script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js'));}</script>
+</body>
+</html>

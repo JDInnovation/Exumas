@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+  <title>Armazém (Tablet)</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0b1020">
+  <link rel="stylesheet" href="assets/styles.css" />
+  <script defer src="js/app.js"></script>
+</head>
+<body data-page="warehouse">
+  <div class="container">
+    <header class="app">
+      <h1>Plataforma Interna — Armazém (Tablet)</h1>
+      <div class="right">
+        <a class="btn-secondary" href="admin.html">Admin</a>
+        <a class="btn-secondary" href="gestor.html">Gestor</a>
+        <a class="btn-secondary" href="dashboard.html">Cliente</a>
+        <a class="btn-secondary" href="warehouse.html">Armazém</a>
+        <a class="btn-secondary" href="faturacao.html">Faturação</a>
+        <a class="btn-secondary" href="compras.html">Compras</a>
+        <a class="btn-secondary" href="rotas.html">Rotas</a>
+        <a class="btn-secondary" href="motorista.html">Motorista</a>
+        <span class="muted">Utilizador: <strong id="currentUser"></strong></span>
+        <button id="btnLogout" class="btn-danger">Sair</button>
+      </div>
+    </header>
+    
+<div class="card">
+  <div class="toolbar">
+    <h3>Em preparação</h3>
+    <div class="flex">
+      <input id="whSearch" placeholder="Pesquisar cliente/local..." />
+      <select id="whFilter">
+        <option value="todos">Todos</option>
+        <option value="em_preparacao">Em preparação</option>
+        <option value="aguarda_reposicao">Aguarda reposição</option>
+      </select>
+      <button id="whReload" class="btn-secondary">Atualizar</button>
+    </div>
+  </div>
+  <div id="whList" class="stack"></div>
+  <div class="sticky-actions">
+    <button id="whBulkFull" class="btn-secondary btn-big">Preparar 100% selecionadas</button>
+    <button id="whBulkClose" class="btn btn-big">Fechar preparação</button>
+  </div>
+</div>
+<div class="card" style="margin-top:10px">
+  <div class="toolbar">
+    <h3>Livro de Faltas</h3>
+    <button id="whExportCSV" class="btn-secondary">Exportar CSV</button>
+  </div>
+  <div id="whShortages"></div>
+</div>
+<script>document.body.classList.add('touch');</script>
+
+    <footer class="small">v1.2 — PWA (offline) • localStorage</footer>
+  </div>
+  <div id="toast" class="toast"></div>
+</body>
+</html>

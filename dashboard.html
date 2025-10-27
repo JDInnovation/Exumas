@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+  <title>Cliente</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0b1020">
+  <link rel="stylesheet" href="assets/styles.css" />
+  <script defer src="js/app.js"></script>
+</head>
+<body data-page="dashboard">
+  <div class="container">
+    <header class="app">
+      <h1>Plataforma Interna — Cliente</h1>
+      <div class="right">
+        <a class="btn-secondary" href="admin.html">Admin</a>
+        <a class="btn-secondary" href="gestor.html">Gestor</a>
+        <a class="btn-secondary" href="dashboard.html">Cliente</a>
+        <a class="btn-secondary" href="warehouse.html">Armazém</a>
+        <a class="btn-secondary" href="faturacao.html">Faturação</a>
+        <a class="btn-secondary" href="compras.html">Compras</a>
+        <a class="btn-secondary" href="rotas.html">Rotas</a>
+        <a class="btn-secondary" href="motorista.html">Motorista</a>
+        <span class="muted">Utilizador: <strong id="currentUser"></strong></span>
+        <button id="btnLogout" class="btn-danger">Sair</button>
+      </div>
+    </header>
+    
+<div class="card">
+  <div class="toolbar">
+    <h3>As minhas encomendas</h3>
+    <div class="flex">
+      <input id="dbSearch" placeholder="Pesquisar..." />
+      <select id="dbFilter">
+        <option value="todos">Todos</option>
+        <option value="em_espera">Em espera</option>
+        <option value="em_preparacao">Em preparação</option>
+        <option value="a_faturar">A faturar</option>
+        <option value="aguarda_reposicao">Aguarda reposição</option>
+        <option value="expedida">Expedida</option>
+        <option value="em_rota">Em rota</option>
+        <option value="entregue">Entregue</option>
+      </select>
+    </div>
+  </div>
+  <table class="table">
+    <thead><tr><th>#</th><th>Contrato</th><th>Local</th><th>Data</th><th>Estado</th></tr></thead>
+    <tbody id="dbOrders"></tbody>
+  </table>
+</div>
+
+<div class="card" style="margin-top:10px">
+  <h3>Nova Encomenda</h3>
+  <form id="clientOrderForm" class="grid">
+    <div class="field span-4"><label>Contrato</label><select id="coContrato"></select></div>
+    <div class="field span-4"><label>Local</label><select id="coLocal"></select></div>
+    <div class="field span-4"><label>Data</label><input id="coDate" type="date" /></div>
+    <div class="field span-8"><label>Produto</label><select id="coProd"></select></div>
+    <div class="field span-2"><label>Qtd</label><input id="coQty" type="number" step="0.01" min="0" /></div>
+    <div class="span-2" style="display:flex;align-items:flex-end"><button id="coAdd" class="btn">Adicionar</button></div>
+    <div class="span-12">
+      <table class="table"><thead><tr><th>Item</th><th>Unid.</th><th>Preço</th><th>Qtd</th><th></th></tr></thead><tbody id="coItems"></tbody></table>
+      <div class="flex" style="justify-content:flex-end">Total: <strong id="coSum" style="margin-left:6px">0.00€</strong></div>
+    </div>
+    <div class="span-12 sticky-actions"><button class="btn btn-big">Submeter</button></div>
+  </form>
+</div>
+
+    <footer class="small">v1.2 — PWA (offline) • localStorage</footer>
+  </div>
+  <div id="toast" class="toast"></div>
+</body>
+</html>

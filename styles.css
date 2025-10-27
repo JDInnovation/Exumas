@@ -1,0 +1,49 @@
+
+:root{
+  --bg:#0b1020; --panel:#0f1730; --line:#1e2a45; --txt:#e9eef7; --muted:#9fb0cc;
+  --accent:#6aa8ff; --good:#58d28a; --bad:#ff6b6b; --warn:#ffbf69; --bright:#d6e6ff; --focus:#89b4ff;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--txt);font-family:Inter,system-ui,Segoe UI,Roboto,Arial,sans-serif}
+.container{max-width:1220px;margin:0 auto;padding:16px}
+header.app{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;gap:8px}
+header.app h1{font-size:18px;margin:0}
+header.app .right{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:10px}
+.span-12{grid-column:span 12}.span-10{grid-column:span 10}.span-8{grid-column:span 8}.span-7{grid-column:span 7}.span-6{grid-column:span 6}.span-5{grid-column:span 5}.span-4{grid-column:span 4}.span-3{grid-column:span 3}.span-2{grid-column:span 2}
+@media (max-width:960px){ .grid{grid-template-columns:repeat(6,1fr)} .span-8{grid-column:span 6}.span-7{grid-column:span 6}.span-6{grid-column:span 6}.span-5{grid-column:span 6}.span-4{grid-column:span 6}.span-3{grid-column:span 3}.span-2{grid-column:span 3} .container{padding:12px} }
+.field label{display:block;font-size:12px;color:var(--muted);margin-bottom:4px}
+input,select,textarea{width:100%;padding:10px;border-radius:12px;border:1px solid var(--line);background:#0b1328;color:var(--txt);outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--focus);box-shadow:0 0 0 3px rgba(137,180,255,.15)}
+button{cursor:pointer;border:none;border-radius:12px;padding:10px 14px;font-weight:600}
+.btn{background:var(--accent);color:#041127}
+.btn-secondary{background:#152243;color:var(--txt);border:1px solid var(--line)}
+.btn-danger{background:var(--bad);color:#300}
+.btn-ghost{background:transparent;border:1px dashed var(--line);color:var(--muted)}
+.btn-big{padding:14px 18px;font-size:16px;border-radius:14px}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.table{width:100%;border-collapse:collapse}
+.table th,.table td{border-bottom:1px solid var(--line);padding:8px;text-align:left}
+.table th{position:sticky;top:0;background:var(--panel);z-index:1}
+.badge{display:inline-block;padding:3px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted);font-size:12px}
+.kpi{display:flex;gap:8px;flex-wrap:wrap}
+.kpi .chip{padding:6px 10px;border:1px solid var(--line);border-radius:12px;background:#0c1530;color:var(--bright);font-size:12px}
+.stack>*{margin:8px 0}
+.muted{color:var(--muted)}
+.center{text-align:center}
+a{color:var(--accent);text-decoration:none}
+.tabs{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.tabs button.active{background:var(--good);color:#061218}
+.row{display:flex;align-items:center;justify-content:space-between;padding:10px;border:1px solid var(--line);border-radius:12px;background:#0b1328}
+footer.small{margin-top:16px;color:var(--muted);font-size:12px;text-align:center}
+.hr{height:1px;background:var(--line);margin:8px 0}
+.sticky-actions{position:sticky;bottom:0;display:flex;justify-content:flex-end;gap:8px;padding-top:8px;background:linear-gradient(180deg, rgba(11,16,32,0) 0%, var(--panel) 40%)}
+.touch .table input[type=number]{font-size:18px;padding:12px}
+.touch .btn, .touch .btn-secondary, .touch .btn-danger{padding:14px 18px;font-size:16px;border-radius:14px}
+.touch .row{padding:14px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center;padding:20px}
+.modal .inner{max-width:720px;width:100%}
+canvas.sig{background:#fff;border-radius:8px;border:1px solid var(--line);touch-action:none}
+.toast{position:fixed;right:12px;bottom:12px;background:#111c36;color:#d6e6ff;border:1px solid #25406f;padding:10px 12px;border-radius:10px;opacity:0;transform:translateY(8px);transition:.25s}
+.toast.show{opacity:1;transform:translateY(0)}

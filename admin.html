@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+  <title>Admin</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0b1020">
+  <link rel="stylesheet" href="assets/styles.css" />
+  <script defer src="js/app.js"></script>
+</head>
+<body data-page="admin">
+  <div class="container">
+    <header class="app">
+      <h1>Plataforma Interna — Admin</h1>
+      <div class="right">
+        <a class="btn-secondary" href="admin.html">Admin</a>
+        <a class="btn-secondary" href="gestor.html">Gestor</a>
+        <a class="btn-secondary" href="dashboard.html">Cliente</a>
+        <a class="btn-secondary" href="warehouse.html">Armazém</a>
+        <a class="btn-secondary" href="faturacao.html">Faturação</a>
+        <a class="btn-secondary" href="compras.html">Compras</a>
+        <a class="btn-secondary" href="rotas.html">Rotas</a>
+        <a class="btn-secondary" href="motorista.html">Motorista</a>
+        <span class="muted">Utilizador: <strong id="currentUser"></strong></span>
+        <button id="btnLogout" class="btn-danger">Sair</button>
+      </div>
+    </header>
+    
+<div class="tabs">
+  <button class="btn-secondary" data-tab="dash">Dashboard</button>
+  <button class="btn-secondary" data-tab="ops">Operações</button>
+  <button class="btn-secondary" data-tab="users">Utilizadores</button>
+  <button class="btn-secondary" data-tab="reports">Relatórios</button>
+  <button class="btn-secondary" data-tab="settings">Configurações</button>
+</div>
+
+<section data-section="dash" style="display:none">
+  <div class="card">
+    <div class="toolbar">
+      <h3>KPIs Globais</h3>
+      <div class="flex">
+        <input id="adFrom" type="date" />
+        <input id="adTo" type="date" />
+        <button id="adApply" class="btn-secondary">Aplicar</button>
+        <button id="adPrintKPI" class="btn-secondary">Exportar KPIs (PDF)</button>
+      </div>
+    </div>
+    <div class="kpi">
+      <span class="chip" id="adKpiOrders"></span>
+      <span class="chip" id="adKpiDelivered"></span>
+      <span class="chip" id="adKpiInPrep"></span>
+      <span class="chip" id="adKpiToInvoice"></span>
+      <span class="chip" id="adKpiExp"></span>
+      <span class="chip" id="adKpiInRoute"></span>
+      <span class="chip" id="adKpiShortages"></span>
+      <span class="chip" id="adKpiRoutes"></span>
+      <span class="chip" id="adKpiCompletedRoutes"></span>
+    </div>
+    <div class="grid" style="margin-top:10px">
+      <div class="span-6">
+        <div class="card">
+          <h3>Encomendas por Estado</h3>
+          <table class="table">
+            <thead><tr><th>Estado</th><th>#</th></tr></thead>
+            <tbody id="adOrdersByStatus"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="span-6">
+        <div class="card">
+          <h3>Top Clientes (por nº de encomendas)</h3>
+          <table class="table">
+            <thead><tr><th>Cliente</th><th>#</th></tr></thead>
+            <tbody id="adTopClients"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-section="ops" style="display:none">
+  <div class="card">
+    <div class="toolbar">
+      <h3>Operações — Pipeline Global</h3>
+      <div class="flex">
+        <input id="adSearch" placeholder="Pesquisar..." />
+        <select id="adStatusFilter">
+          <option value="todos">Todos</option>
+          <option value="em_espera">Em espera</option>
+          <option value="em_preparacao">Em preparação</option>
+          <option value="a_faturar">A faturar</option>
+          <option value="aguarda_reposicao">Aguarda reposição</option>
+          <option value="expedida">Expedida</option>
+          <option value="em_rota">Em rota</option>
+          <option value="entregue">Entregue</option>
+          <option value="parcial_entregue">Parc. entregue</option>
+          <option value="nao_entregue">Não entregue</option>
+        </select>
+        <button id="adPrintOps" class="btn-secondary">Exportar Operações (PDF)</button>
+      </div>
+    </div>
+    <table class="table">
+      <thead><tr><th>#</th><th>Cliente</th><th>Contrato</th><th>Local</th><th>Data</th><th>Estado</th><th></th></tr></thead>
+      <tbody id="adPipeline"></tbody>
+    </table>
+  </div>
+</section>
+
+<section data-section="users" style="display:none">
+  <div class="grid">
+    <div class="span-4">
+      <div class="card">
+        <div class="toolbar">
+          <h3>Utilizadores</h3>
+          <button id="adNewUser" class="btn">Novo</button>
+        </div>
+        <input id="adUserSearch" placeholder="Pesquisar utilizador..." />
+        <div id="adUsersList" class="stack"></div>
+      </div>
+    </div>
+    <div class="span-8">
+      <div class="card">
+        <h3>Ficha de Utilizador</h3>
+        <form id="adUserForm" class="grid">
+          <input type="hidden" id="auId" />
+          <div class="field span-4"><label>Nome</label><input id="auName" /></div>
+          <div class="field span-3"><label>Username</label><input id="auUsername" /></div>
+          <div class="field span-3"><label>Password</label><input id="auPassword" /></div>
+          <div class="field span-2"><label>Ativo</label><select id="auActive"><option value="true">Sim</option><option value="false">Não</option></select></div>
+          <div class="field span-4"><label>Perfil</label>
+            <select id="auRole">
+              <option value="admin">Admin</option>
+              <option value="gestor">Gestor</option>
+              <option value="cliente">Cliente</option>
+              <option value="armazem">Armazém</option>
+              <option value="faturacao">Faturação</option>
+              <option value="compras">Compras</option>
+              <option value="rotas">Rotas</option>
+              <option value="motorista">Motorista</option>
+            </select>
+          </div>
+          <div class="field span-4"><label>Email</label><input id="auEmail" /></div>
+          <div class="field span-4"><label>Telefone</label><input id="auTelefone" /></div>
+          <div class="field span-4"><label>NIF (se Cliente)</label><input id="auNif" /></div>
+          <div class="span-12" style="display:flex;justify-content:flex-end;gap:8px">
+            <button id="adSaveUser" class="btn">Guardar</button>
+            <button id="adDeleteUser" class="btn-danger">Remover</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-section="reports" style="display:none">
+  <div class="card">
+    <div class="toolbar">
+      <h3>Relatórios</h3>
+      <div class="flex">
+        <input id="rpFrom" type="date" />
+        <input id="rpTo" type="date" />
+      </div>
+    </div>
+    <div class="stack">
+      <button id="rpOrders" class="btn-secondary">Relatório de Encomendas (PDF)</button>
+      <button id="rpShortages" class="btn-secondary">Relatório de Faltas (PDF)</button>
+      <button id="rpRoutes" class="btn-secondary">Relatório de Rotas (PDF)</button>
+      <button id="rpExportCSV" class="btn-secondary">Exportar Encomendas (CSV)</button>
+    </div>
+  </div>
+</section>
+
+<section data-section="settings" style="display:none">
+  <div class="card">
+    <h3>Configurações / Manutenção</h3>
+    <div class="stack">
+      <button id="stReset" class="btn-danger">⚠️ Limpar & Recriar Dados de Demonstração</button>
+    </div>
+  </div>
+</section>
+
+    <footer class="small">v1.2 — PWA (offline) • localStorage</footer>
+  </div>
+  <div id="toast" class="toast"></div>
+</body>
+</html>
